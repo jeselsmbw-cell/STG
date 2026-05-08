@@ -1,0 +1,211 @@
+-- STAY TO GET | BLUE
+
+local p=game.Players.LocalPlayer
+local c=p.Character or p.CharacterAdded:Wait()
+local r=c:WaitForChild("HumanoidRootPart")
+local h=c:WaitForChild("Humanoid")
+local s={esp=false,farm=false,cook=false,sell=false,tp=false,speed=false,noclip=false}
+local inv={raw=0,cooked=0}
+
+-- ESP
+local ef=Instance.new("Folder")
+ef.Name="STG"
+ef.Parent=game.CoreGui
+local function es(pa,co,na)
+    if not pa then return end
+    local hl=Instance.new("Highlight")
+    hl.FillColor=co
+    hl.OutlineColor=co
+    hl.Adornee=pa
+    hl.Parent=ef
+    local bi=Instance.new("BillboardGui")
+    bi.Size=UDim2.new(0,200,0,30)
+    bi.Adornee=pa
+    bi.AlwaysOnTop=true
+    bi.Parent=ef
+    local tx=Instance.new("TextLabel")
+    tx.Size=UDim2.new(1,0,1,0)
+    tx.BackgroundTransparency=1
+    tx.Text=na or "?"
+    tx.TextColor3=co
+    tx.TextSize=14
+    tx.Font=Enum.Font.GothamBold
+    tx.Parent=bi
+end
+spawn(function()
+    while wait(0.5) do
+        if not s.esp then ef:ClearAllChildren() else
+            for _,v in pairs(workspace:GetDescendants())do if v.Name and v.Name:lower():find("marsh")and v:IsA("BasePart")and not v:FindFirstChildWhichIsA("Highlight")then es(v,Color3.fromRGB(0,255,0),"🍬")end end
+            for _,v in pairs(workspace:GetDescendants())do if v.Name and(v.Name:lower():find("stove")or v.Name:lower():find("kompor"))and v:IsA("BasePart")and not v:FindFirstChildWhichIsA("Highlight")then es(v,Color3.fromRGB(255,200,0),"🍳")end end
+            for _,pl in pairs(game.Players:GetPlayers())do if pl~=p and pl.Character and pl.Character:FindFirstChild("HumanoidRootPart")then local rt=pl.Character.HumanoidRootPart if not rt:FindFirstChildWhichIsA("Highlight")then es(rt,Color3.fromRGB(255,50,50),pl.Name)end end end
+        end
+    end
+end)
+
+-- FARM
+spawn(function()while wait(1.2)do if not s.farm then continue end for _,v in pairs(workspace:GetDescendants())do if v.Name and v.Name:lower():find("marsh")and v:IsA("BasePart")then r.CFrame=CFrame.new(v.Position)wait(0.1)pcall(function()firetouchinterest(r,v,0)wait(0.05)firetouchinterest(r,v,1)end)inv.raw=inv.raw+1 break end end end end)
+
+-- COOK
+spawn(function()while wait(2)do if not s.cook or inv.raw<1 then continue end local st=nil for _,v in pairs(workspace:GetDescendants())do if v.Name and(v.Name:lower():find("stove")or v.Name:lower():find("kompor"))and v:IsA("BasePart")then st=v break end end if st then r.CFrame=CFrame.new(st.Position.X,st.Position.Y-3.5,st.Position.Z)wait(0.5)inv.raw=inv.raw-1 inv.cooked=inv.cooked+1 end end end)
+
+-- SELL
+spawn(function()while wait(2)do if not s.sell or inv.cooked<1 then continue end local sl=workspace:FindFirstChild("Seller")or workspace:FindFirstChild("Vendor")if sl and sl.PrimaryPart then r.CFrame=CFrame.new(sl.PrimaryPart.Position+Vector3.new(0,0,3))wait(0.5)end inv.cooked=inv.cooked-1 end end)
+
+-- TP
+local sp={Vector3.new(124.5,33.2,-456.3),Vector3.new(87.2,33.2,-412.8),Vector3.new(156.9,33.2,-489.1)}
+spawn(function()while wait(6)do if s.tp then r.CFrame=CFrame.new(sp[math.random(1,3)])end end end)
+
+-- SPEED
+spawn(function()while wait(0.1)do if s.speed then h.WalkSpeed=70 elseif h.WalkSpeed~=16 then h.WalkSpeed=16 end end end)
+
+-- NOCLIP
+spawn(function()while wait(0.1)do if s.noclip then for _,part in pairs(c:GetDescendants())do if part:IsA("BasePart")then part.CanCollide=false end end end end end)
+
+-- ANTI AFK
+local vu=game:GetService("VirtualUser")
+p.Idled:Connect(function()vu:Button2Down(Vector2.new(0,0),workspace.CurrentCamera.CFrame)wait(1)vu:Button2Up(Vector2.new(0,0),workspace.CurrentCamera.CFrame)end)
+
+-- GUI BLUE
+local gui=Instance.new("ScreenGui")
+gui.Name="STG"
+gui.Parent=p.PlayerGui
+local fr=Instance.new("Frame")
+fr.Size=UDim2.new(0,260,0,400)
+fr.Position=UDim2.new(0,10,0.5,-200)
+fr.BackgroundColor3=Color3.fromRGB(10,20,50)
+fr.BorderSizePixel=0
+fr.ClipsDescendants=true
+fr.Parent=gui
+local cr=Instance.new("UICorner")
+cr.CornerRadius=UDim.new(0,10)
+cr.Parent=fr
+local tb=Instance.new("Frame")
+tb.Size=UDim2.new(1,0,0,40)
+tb.BackgroundColor3=Color3.fromRGB(30,80,200)
+tb.BorderSizePixel=0
+tb.Parent=fr
+local tbc=Instance.new("UICorner")
+tbc.CornerRadius=UDim.new(0,10)
+tbc.Parent=tb
+local tt=Instance.new("TextLabel")
+tt.Size=UDim2.new(1,-70,1,0)
+tt.Position=UDim2.new(0,10,0,0)
+tt.BackgroundTransparency=1
+tt.Text="🔵 STG 🔵"
+tt.TextColor3=Color3.fromRGB(255,255,255)
+tt.TextSize=14
+tt.Font=Enum.Font.GothamBold
+tt.TextXAlignment=Enum.TextXAlignment.Left
+tt.Parent=tb
+local minb=Instance.new("TextButton")
+minb.Size=UDim2.new(0,30,1,0)
+minb.Position=UDim2.new(1,-65,0,0)
+minb.BackgroundTransparency=1
+minb.Text="─"
+minb.TextColor3=Color3.fromRGB(255,255,255)
+minb.TextSize=18
+minb.Font=Enum.Font.GothamBold
+minb.Parent=tb
+local clb=Instance.new("TextButton")
+clb.Size=UDim2.new(0,30,1,0)
+clb.Position=UDim2.new(1,-35,0,0)
+clb.BackgroundTransparency=1
+clb.Text="✕"
+clb.TextColor3=Color3.fromRGB(255,255,255)
+clb.TextSize=15
+clb.Font=Enum.Font.GothamBold
+clb.Parent=tb
+local sc=Instance.new("ScrollingFrame")
+sc.Size=UDim2.new(1,0,1,-50)
+sc.Position=UDim2.new(0,0,0,45)
+sc.BackgroundTransparency=1
+sc.ScrollBarThickness=4
+sc.Parent=fr
+local co=Instance.new("Frame")
+co.Size=UDim2.new(1,0,0,340)
+co.BackgroundTransparency=1
+co.Parent=sc
+sc.CanvasSize=UDim2.new(0,0,0,co.AbsoluteSize.Y)
+local stf=Instance.new("Frame")
+stf.Size=UDim2.new(1,-20,0,35)
+stf.Position=UDim2.new(0,10,0,5)
+stf.BackgroundColor3=Color3.fromRGB(20,40,80)
+stf.BorderSizePixel=0
+stf.Parent=co
+local stc=Instance.new("UICorner")
+stc.CornerRadius=UDim.new(0,6)
+stc.Parent=stf
+local stt=Instance.new("TextLabel")
+stt.Size=UDim2.new(1,0,1,0)
+stt.BackgroundTransparency=1
+stt.Text="📦 0 | 🍳 0"
+stt.TextColor3=Color3.fromRGB(100,180,255)
+stt.TextSize=12
+stt.Font=Enum.Font.GothamSemibold
+stt.Parent=stf
+local by={50,95,140,185,230,275,320}
+local btx={"👁️ ESP","🍬 FARM","🍳 COOK","💰 SELL","📍 TP","⚡ SPEED","🌀 NOCLIP"}
+local bky={"esp","farm","cook","sell","tp","speed","noclip"}
+for i=1,7 do
+    local btn=Instance.new("TextButton")
+    btn.Size=UDim2.new(1,-20,0,38)
+    btn.Position=UDim2.new(0,10,0,by[i])
+    btn.BackgroundColor3=Color3.fromRGB(15,35,70)
+    btn.Text=btx[i].." 🔴"
+    btn.TextColor3=Color3.fromRGB(255,255,255)
+    btn.TextSize=12
+    btn.Font=Enum.Font.GothamSemibold
+    btn.BorderSizePixel=0
+    btn.Parent=co
+    local btnc=Instance.new("UICorner")
+    btnc.CornerRadius=UDim.new(0,6)
+    btnc.Parent=btn
+    local on=false
+    btn.MouseButton1Click:Connect(function()
+        on=not on
+        s[bky[i]]=on
+        if on then
+            btn.BackgroundColor3=Color3.fromRGB(0,150,200)
+            btn.Text=btx[i].." 🟢"
+        else
+            btn.BackgroundColor3=Color3.fromRGB(15,35,70)
+            btn.Text=btx[i].." 🔴"
+        end
+    end)
+end
+spawn(function()while wait(0.1)do sc.CanvasSize=UDim2.new(0,0,0,co.AbsoluteSize.Y+10)end end)
+local min=false
+minb.MouseButton1Click:Connect(function()
+    min=not min
+    if min then
+        fr.Size=UDim2.new(0,260,0,45)
+        sc.Visible=false
+        minb.Text="□"
+        tt.Text="🔵 STG [MIN] 🔵"
+    else
+        fr.Size=UDim2.new(0,260,0,400)
+        sc.Visible=true
+        minb.Text="─"
+        tt.Text="🔵 STG 🔵"
+    end
+end)
+clb.MouseButton1Click:Connect(function()gui:Destroy()end)
+local drag=false
+local ds,spos
+tb.InputBegan:Connect(function(i)
+    if i.UserInputType==Enum.UserInputType.MouseButton1 then
+        drag=true
+        ds=i.Position
+        spos=fr.Position
+    end
+end)
+tb.InputEnded:Connect(function()drag=false end)
+tb.InputChanged:Connect(function(i)
+    if i.UserInputType==Enum.UserInputType.MouseMovement and drag then
+        local delta=i.Position-ds
+        fr.Position=UDim2.new(spos.X.Scale,spos.X.Offset+delta.X,spos.Y.Scale,spos.Y.Offset+delta.Y)
+    end
+end)
+local function up()stt.Text="📦 "..inv.raw.." | 🍳 "..inv.cooked end
+spawn(function()while wait(0.5)do up()end end)
+print("🔵 STG LOADED")https://raw.githubusercontent.com/NAMA_USER/REPO/BRANCH/script.lua
